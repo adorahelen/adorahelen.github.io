@@ -10,3 +10,7 @@
   name = "About"
   pageRef = "about"
   weight = 30
+[[main]]
+  name = "Portfolio"
+  pageRef = "portfolio"
+  weight = 25
