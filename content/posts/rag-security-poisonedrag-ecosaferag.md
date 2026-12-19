@@ -214,7 +214,7 @@ The open questions I would want answered:
 
 ## Why this matters if you run RAG over security documents
 
-I maintain a RAG system that answers questions over security documentation, so I read this as an operational problem rather than an academic one. The [on-premise agent console](https://github.com/adorahelen/ai-console-public) I maintain has this architecture — retrieve from a document corpus, generate an answer — and it has exactly the surface this paper describes.
+I maintain a RAG system that answers questions over security documentation, so I read this as an operational problem rather than an academic one. It has this architecture — retrieve from a document corpus, generate an answer — and it has exactly the surface this paper describes.
 
 ```
 Attack scenario:
