@@ -24,7 +24,7 @@ Two of these are public: **[siem-trinity-public](https://github.com/adorahelen/s
 
 **The judgment call worth asking about**: all six stages are implemented and all four operational toggles ship **off**. An automated ban that fires on a false positive takes down my own service. The conservative default is the decision, not an unfinished feature.
 
-As of September 2026: ten containers running, exactly one exposed port; everything else binds to localhost.
+As measured in May 2026: ten containers running, exactly one exposed port; everything else binds to localhost.
 
 ## User-mode EDR sensor
 
@@ -35,7 +35,7 @@ As of September 2026: ten containers running, exactly one exposed port; everythi
 - Rule engine with 14 rules and parent-child process correlation. Events land in SQLite; an Electron console polls the delta every second.
 - Separate forensic collection mode for `$MFT`, registry hives, `.evtx` and Prefetch, with a manifest and hashes.
 
-**Scored against Sysmon's event set: 5 covered, 3 partial, 6 not covered** — module loads, injection and `lsass` access are the blind spots, and they're published as blind spots. The repository is 298,925 lines of C/C++; **2,840 of those are mine** and the README says so before anyone asks.
+**Scored against Sysmon's event set: 2 covered, 4 partial, 6 not covered** — module loads, injection and `lsass` access are the blind spots, and they're published as blind spots. The repository is 298,925 lines of C/C++; **2,840 of those are mine** and the README says so before anyone asks.
 
 ## On-prem LLM agent console
 

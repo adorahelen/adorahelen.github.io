@@ -11,7 +11,7 @@ Outside work I build the same categories of system from scratch, because that is
 
 ### Selected work
 
-**Self-built XDR** — Collection, detection, analysis and response as four layers on a single host, with a six-stage automated response chain and a SOC console. Ten containers, one exposed port (as of September 2026).
+**Self-built XDR** — Collection, detection, analysis and response as four layers on a single host, with a six-stage automated response chain and a SOC console. Ten containers, one exposed port (measured May 2026).
 
 **User-mode EDR sensor** — 2,840 lines of C++ observing processes, files, network and registry from Ring 3, written to find out exactly where Ring 3 stops being enough. Scored against Sysmon's event set, gaps published.
 
