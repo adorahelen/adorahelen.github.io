@@ -7,9 +7,9 @@ showReadingTime: false
 showTableOfContents: true
 ---
 
-Three systems I built outside of work, in the categories I work in professionally. Each one exists because I wanted to know where the thing breaks — so what follows includes the limits, not just the features.
+Two systems I built outside of work, in the categories I work in professionally. Each one exists because I wanted to know where the thing breaks — so what follows includes the limits, not just the features.
 
-Two of these are public: **[siem-trinity-public](https://github.com/adorahelen/siem-trinity-public)** (the self-built XDR) and **[ai-console-public](https://github.com/adorahelen/ai-console-public)** (the on-prem agent console, MIT). The third is private — I can grant access on request.
+**[siem-trinity-public](https://github.com/adorahelen/siem-trinity-public)** (the self-built XDR) is public. The EDR sensor is private — I can grant access on request.
 
 ## Self-built XDR
 
@@ -36,21 +36,6 @@ As measured in May 2026: ten containers running, exactly one exposed port; every
 - Separate forensic collection mode for `$MFT`, registry hives, `.evtx` and Prefetch, with a manifest and hashes.
 
 **Scored against Sysmon's event set: 2 covered, 4 partial, 6 not covered** — module loads, injection and `lsass` access are the blind spots, and they're published as blind spots. The repository is 298,925 lines of C/C++; **2,840 of those are mine** and the README says so before anyone asks.
-
-## On-prem LLM agent console
-
-> Repository: **[ai-console-public](https://github.com/adorahelen/ai-console-public)** · public · MIT
-
-**The engine is fixed; the domain is a cartridge.**
-
-- Three slots — prompts, knowledge and model — each swappable through a path the engine already exposes. Changing domain requires no code change.
-- `install.sh` detects VRAM and RAM, picks a hardware tier, selects a model preset, and registers a service. One command, end to end.
-- Retrieval is BGE-M3 dense plus ColBERT with two-way reciprocal rank fusion; the repository still contains the variants I compared to get there.
-- Knowledge provenance is traced per file — for the security cartridge, 3,955 documents broken down as 1,575 public corpus, 1,930 self-authored, 301 model-generated, with license review recorded.
-
-Largest of my codebases and the most tested: 70,424 lines of Python, 55 test files.
-
-**What I published about it that I could have left out**: PII masking only runs on one handler path, so the API tier still sends raw text outward. It's written down as an open issue because it's a product-identity problem, not a bug.
 
 ## Isolated purple-team range
 

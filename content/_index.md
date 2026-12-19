@@ -15,8 +15,6 @@ Outside work I build the same categories of system from scratch, because that is
 
 **User-mode EDR sensor** — 2,840 lines of C++ observing processes, files, network and registry from Ring 3, written to find out exactly where Ring 3 stops being enough. Scored against Sysmon's event set, gaps published.
 
-**On-prem LLM agent console** — Engine fixed, domain swapped: prompts, knowledge and model are cartridges. Hardware tier detection picks the model preset at install time.
-
 ### Research in progress
 
 **Prompt injection that arrives through logs** — once an LLM sits in security operations, text an attacker writes into a log field (a username, a User-Agent) becomes model input. I am measuring, in an isolated lab I built, whether that text actually survives a real SIEM collection and detection pipeline to reach the model, and what it does to the verdict when it does. A paper is in preparation.

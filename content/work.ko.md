@@ -7,9 +7,9 @@ showReadingTime: false
 showTableOfContents: true
 ---
 
-일 밖에서 만든 세 개의 시스템입니다. 직업적으로 다루는 것과 같은 범주이고, 전부 "이게 어디서 깨지는지" 알고 싶어서 만들었습니다. 그래서 아래에는 기능만이 아니라 한계도 같이 적혀 있습니다.
+일 밖에서 만든 두 개의 시스템입니다. 직업적으로 다루는 것과 같은 범주이고, 전부 "이게 어디서 깨지는지" 알고 싶어서 만들었습니다. 그래서 아래에는 기능만이 아니라 한계도 같이 적혀 있습니다.
 
-이 중 둘은 공개돼 있습니다 — **[siem-trinity-public](https://github.com/adorahelen/siem-trinity-public)**(자작 XDR)과 **[ai-console-public](https://github.com/adorahelen/ai-console-public)**(온프레미스 에이전트 콘솔, MIT). 나머지 하나는 비공개이고, 요청하시면 열람 권한을 드립니다.
+자작 XDR은 **[siem-trinity-public](https://github.com/adorahelen/siem-trinity-public)**에 공개돼 있습니다. EDR 센서는 비공개이고, 요청하시면 열람 권한을 드립니다.
 
 ## 자작 XDR
 
@@ -36,21 +36,6 @@ showTableOfContents: true
 - `$MFT`·레지스트리 하이브·`.evtx`·Prefetch를 매니페스트와 해시로 담는 포렌식 수집 모드는 별도.
 
 **Sysmon 이벤트 기준 자체 채점: 2 커버 · 4 부분 · 6 미커버** — 모듈 로드, 인젝션, `lsass` 접근이 사각이고, 사각인 채로 공개했습니다. 저장소 전체는 C/C++ 298,925줄이지만 **그중 제 코드는 2,840줄**이고, 누가 묻기 전에 README가 먼저 그렇게 적고 있습니다.
-
-## 온프레미스 LLM 에이전트 콘솔
-
-> 저장소: **[ai-console-public](https://github.com/adorahelen/ai-console-public)** · 공개 · MIT
-
-**엔진은 고정, 도메인은 카트리지.**
-
-- 프롬프트·지식·모델 세 슬롯이 각각 교체 가능합니다. 전부 엔진이 이미 노출하는 통로를 쓰기 때문에, 도메인을 바꾸는 데 코드 수정이 없습니다.
-- `install.sh`가 VRAM과 RAM을 감지해 하드웨어 티어를 판정하고, 모델 프리셋을 고르고, 서비스로 등록합니다. 한 명령으로 끝까지.
-- 검색은 BGE-M3 dense + ColBERT 2-way RRF. 거기까지 가려고 비교했던 변형들이 저장소에 그대로 남아 있습니다.
-- 지식의 출처를 파일 단위로 추적합니다 — 보안 카트리지 3,955건 = 공개 코퍼스 1,575 + 자체 작성 1,930 + 모델 생성 301, 라이선스 실사 기록 포함.
-
-제 코드베이스 중 가장 크고 테스트가 가장 많습니다. Python 70,424줄, 테스트 파일 55개.
-
-**빼도 됐지만 적어둔 것**: PII 마스킹이 한쪽 핸들러 경로에서만 돌아서 API 티어는 아직 원문을 밖으로 보냅니다. 버그가 아니라 제품 정체성 문제라서 미해결 항목으로 적어놨습니다.
 
 ## 격리 공방 랩 (Purple Team Range)
 
